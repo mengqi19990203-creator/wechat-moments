@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-moments"
+version = "0.1.0"
+description = "在本机只读扫描并导出你自己微信朋友圈（macOS / Windows 微信 4.x，桌面 App 内置信息流页面 + 命令行）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+app = ["Pillow>=10"]
+
+[project.gui-scripts]
+wechat-moments-app = "wechat_moments.app:main"
+
+[project.scripts]
+wechat-moments = "wechat_moments.cli:main"
+wechat-moments-app = "wechat_moments.app:main"
+
+[tool.setuptools]
+packages = ["wechat_moments"]
+
+[tool.setuptools.package-data]
+wechat_moments = ["pbkdf_probe.py"]

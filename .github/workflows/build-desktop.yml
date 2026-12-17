@@ -1,0 +1,40 @@
+name: build-desktop
+
+# 手动触发，或推送 v* 标签时构建 macOS .app 与 Windows .exe。
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Build macOS app
+        run: bash packaging/build_mac_app.sh
+      - name: Package app
+        run: ditto -c -k --keepParent "dist/我的朋友圈存档.app" "dist/WeChatMoments-macOS.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WeChatMoments-macOS
+          path: dist/WeChatMoments-macOS.zip
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Build Windows exe
+        shell: cmd
+        run: packaging\build_win.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WeChatMoments-Windows
+          path: dist/WeChatMoments.exe
