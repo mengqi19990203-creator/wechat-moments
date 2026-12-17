@@ -12,7 +12,7 @@ if not exist ".build-venv\Scripts\python.exe" (
 if errorlevel 1 exit /b 1
 
 set "ICON_ARGS="
-if exist "packaging\AppIcon.ico" set "ICON_ARGS=--icon packaging\AppIcon.ico"
+if exist "%CD%\packaging\AppIcon.ico" set "ICON_ARGS=--icon %CD%\packaging\AppIcon.ico"
 
 ".build-venv\Scripts\pyinstaller.exe" --noconfirm --clean --onefile --windowed ^
   --name "WeChatMoments" ^
