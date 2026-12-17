@@ -57,6 +57,8 @@
 
 ## 使用
 
+打包好的 macOS / Windows 安装包在 [Releases](https://github.com/mengqi19990203-creator/wechat-moments/releases)。
+
 ### 桌面 App
 
 macOS（需要 Python 3.14 和 Tk；脚本会自动创建 `.build-venv` 并安装 PyInstaller 和 Pillow）：
